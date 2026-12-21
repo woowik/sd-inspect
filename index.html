@@ -305,6 +305,10 @@ body.nopanel .stage{padding-bottom:12px}
 .pvtap[hidden]{display:none}
 .pvtap svg{width:72px;height:72px;padding:18px;border-radius:50%;background:linear-gradient(180deg,#f8e3a0,#c9992f 55%,#e8c464);fill:#1a1204;box-shadow:0 0 30px rgba(244,217,138,.6)}
 .pvload .err{color:#ff9c7a;font-size:13px;max-width:80%;text-align:center}
+.pvintro[hidden],.pvend[hidden]{display:none}
+.ec-bg .ec-ring,.ec-bg .ec-ticks,.ec-bg .ec-cb{filter:none!important}
+.ecwrap.show .ec-bg .ec-ticks,.ecwrap.show .ec-bg .ec-r4{animation:none}
+.ecwrap.show .ec-floor{animation:none}
 </style>
 </head>
 <body>
@@ -334,7 +338,7 @@ body.nopanel .stage{padding-bottom:12px}
 <div class="pvtag" id="pvtag"></div>
 <div class="pvban" id="pvban"><b></b><span></span></div>
 <div class="pvsub" id="pvsub" aria-live="polite"></div>
-<div class="pvend ecwrap" id="pvend" aria-label="กองสนับสนุน · แอปการควบคุมงานและตรวจรับงานจ้าง · woowik.github.io/sd-inspect"><div class="ec" id="ec">
+<div class="pvend ecwrap" id="pvend" hidden aria-label="กองสนับสนุน · แอปการควบคุมงานและตรวจรับงานจ้าง · woowik.github.io/sd-inspect"><div class="ec" id="ec">
 <div class="ec-stars"></div><div class="ec-hex"></div><div class="ec-floor"></div><div class="ec-horizon"></div><div class="ec-scan"></div>
 <div class="ec-hud"></div><i class="ec-cb tl"></i><i class="ec-cb tr"></i><i class="ec-cb bl"></i><i class="ec-cb br"></i>
 <div class="ec-tick" style="left:150px;top:46px">SYS // INSPECT-CM · ONLINE</div>
@@ -454,11 +458,11 @@ rfi1:['ตรวจแบบ + หน้างาน แล้วส่ง RFI �
 kick:['ประชุมครั้งแรก (Kick-off)','<p>ผู้เข้าร่วม: ประธานและกรรมการตรวจรับ ผู้ควบคุมงาน ผู้แทนผู้ออกแบบ ผู้รับจ้างและวิศวกรคุมงาน</p><ul><li>ตกลงช่องทางส่งหนังสือ: ส่งใคร ใครลงรับ</li><li>รูปแบบรายงานประจำวัน เวลาส่ง (ก่อน 16:00) และการลงรูปใน App</li><li>รายการวัสดุที่ต้องขออนุมัติ และงานที่ต้องทำ shop drawing</li><li>ปัญหาหน้างานที่พบ และคำตอบ RFI รอบแรก</li></ul><p class="note">บันทึกข้อยุติลงในรายงานการประชุม แนบรายชื่อผู้เข้าร่วม และให้ประธานลงนาม</p>'],
 plan:['แผนงานและ S-Curve','<ul><li>แผนงานแบบ bar chart แยกตามงวดใน TOR พร้อมวันเริ่มและวันเสร็จของแต่ละกิจกรรม</li><li>S-Curve คือกราฟผลงานสะสมเป็น % เทียบเวลา น้ำหนักแต่ละรายการคิดจากราคาใน BOQ (ราคารายการ ÷ ราคารวม)</li><li>เส้นแผนต้องถึง 100% ไม่เกินวันสิ้นสุดสัญญา</li><li>ใช้รายงานผลงานจริงเทียบแผนทุกสัปดาห์ ผลงานจริงที่ต่ำกว่าแผนมาก จะนำไปสู่หนังสือแจ้งความล่าช้า</li></ul>'],
 mat:['ขออนุมัติวัสดุ (Material approval)','<ol><li>แบบฟอร์ม <b>1 ใบต่อ 1 ประเภท</b> เช่น ไฟฟ้า ประปา สถาปัตย์ อ้างข้อ TOR หน้าแบบ และลำดับใน BOQ</li><li>แนบแคตตาล็อก สเปก ใบ มอก. หรือผลทดสอบ และตัวอย่างจริงถ้ามี</li><li>ระบุชัดว่าตรงสเปก หรือ<b>เทียบเท่า</b> ในกรณีเทียบเท่า <b>หน่วยงานต้องแต่งตั้งกรรมการพิจารณาความเทียบเท่า 3 ท่าน</b> ผู้รับจ้างควรแนบตารางเทียบสเปกให้ครบ และเผื่อเวลาพิจารณาไว้ในแผนงาน</li><li>ยื่นผ่านผู้ควบคุมงานถึงประธาน ขอผลเป็น อนุมัติ / มีเงื่อนไข / ไม่อนุมัติ</li><li>ของเข้าหน้างานแล้ว ให้ผู้คุมงานตรวจเทียบกับตัวที่อนุมัติ และบันทึกในรายงานประจำวัน</li></ol><p class="note">แบบฟอร์ม: <b>คคง.3</b> ขออนุมัติวัสดุ-อุปกรณ์ ถ้าเป็นวัสดุควบคุม (สี กันซึม อุปกรณ์ยึดหลังคา ฯลฯ) ใช้ <b>คคง.9</b> พร้อมคำนวณปริมาณ</p>'],
-shop:['Shop drawing','<p><b>ไม่ต้องทำ</b> ถ้าการเปลี่ยนแปลงไม่กระทบโครงสร้างหลัก และไม่เพิ่มหรือลดค่าใช้จ่าย</p><p><b>ต้องทำ</b> เมื่อการเปลี่ยนแปลงกระทบโครงสร้างหลัก หรือทำให้ค่าใช้จ่ายเพิ่มหรือลด รวมถึงงานที่ TOR สั่งให้ทำ</p><ul><li>ทำและอนุมัติ<b>ก่อนลงมือ</b> ไม่ใช่ทำย้อนหลังตอนตรวจรับ</li><li>ถ้าต้องให้ผู้ออกแบบอนุมัติ ให้ถามระยะเวลาพิจารณาตั้งแต่ประชุมครั้งแรก แล้วใส่ไว้ในแผนงาน</li><li>การเปลี่ยนแปลงเล็กน้อยที่ไม่ต้องทำ shop drawing ก็ยังควรบันทึกในรายงานประจำวันและแสดงใน as-built</li></ul><p class="note">แบบฟอร์ม: <b>คคง.4</b> ผู้พิจารณาลงนามและประทับตราทุกแผ่น</p>'],
+shop:['Shop drawing','<p><b>ไม่ต้องทำ</b> ถ้าการเปลี่ยนแปลงไม่กระทบโครงสร้างหลัก และไม่เพิ่มหรือลดค่าใช้จ่าย</p><p><b>ต้องทำ</b> เมื่อการเปลี่ยนแปลงกระทบโครงสร้างหลัก หรือทำให้ค่าใช้จ่ายเพิ่มหรือลด รวมถึงงานที่ TOR สั่งให้ทำ</p><ul><li>ทำและอนุมัติ<b>ก่อนลงมือ</b> ไม่ใช่ทำย้อนหลังตอนตรวจรับ</li><li>ถ้าต้องให้ผู้ออกแบบอนุมัติ ให้ถามระยะเวลาพิจารณาตั้งแต่ประชุมครั้งแรก แล้วใส่ไว้ในแผนงาน</li><li>การเปลี่ยนแปลงเล็กน้อยที่ไม่ต้องทำ shop drawing ก็ยังควรบันทึกในรายงานประจำวันและแสดงใน as-built</li></ul><p class="note">แบบฟอร์ม: <b>คคง.4</b> ผู้พิจารณาลงนามและประทับตราทุกแผ่น</p><p><b>กรณีเปลี่ยนแปลงวงเงิน</b> ผู้รับจ้างต้องเสนอเรื่องเป็นหนังสือ พร้อมแนบแบบที่แก้และราคาที่เพิ่มหรือลด ให้คณะกรรมการตรวจรับพิจารณาด้านเทคนิคและราคา แล้วเสนอความเห็นต่อหัวหน้าหน่วยงานหรือผู้มีอำนาจอนุมัติ โดยต้องทำ<b>บันทึกแก้ไขสัญญา</b> แล้วค่อยลงมือทำงานส่วนที่แก้</p><p class="hint">อ้างอิง: พ.ร.บ.จัดซื้อจัดจ้างฯ ม.97 ประกอบระเบียบกระทรวงการคลังฯ ข้อ 165</p>'],
 build:['ก่อสร้างและคุมงาน','<h3>ฝั่งผู้รับจ้าง</h3><ul><li>ทำ<b>รายงานประจำวัน</b> เสนอผู้ควบคุมงาน<b>ภายใน 16:00</b> ทุกวัน: งานที่ทำ กำลังคน เครื่องจักร วัสดุเข้า ปัญหา สภาพอากาศ</li></ul><h3>ฝั่งผู้ควบคุมงาน</h3><ul><li>กรอก<b>แบบฟอร์มประจำวัน</b> และ<b>ลงรูปรายงานความก้าวหน้าใน App</b></li><li><b>ทุกสัปดาห์</b> รวบรวมเป็นรายงานประจำสัปดาห์ <b>เสนอประธาน</b>: ผลงานจริงเทียบ S-Curve ปัญหาที่ค้าง และวัสดุที่รออนุมัติ</li></ul><p class="note">แบบฟอร์ม: <b>คคง.1</b> บันทึกการควบคุมงานประจำวัน (ผู้รับจ้างลงชื่อรับทราบ) รายงานประจำวันที่ส่งตรงเวลาทุกวัน คือหลักฐานข้อเท็จจริงที่ใช้ได้เมื่อเกิดข้อพิพาท หรือเมื่อต้องขอขยายเวลา</p>'],
 solve:['การแก้ไขปัญหา','<p>มี 2 แนวทาง ทั้งสองแบบต้องจบเป็นลายลักษณ์อักษร</p><ol><li><b>จัดการประชุม</b> บันทึกข้อยุติลงในรายงานการประชุม แนบรายชื่อผู้เข้าร่วมประชุม และ<b>ประธานคณะกรรมการเป็นผู้ลงนาม</b></li><li><b>ประธานสั่งการแก้ไขโดยตรง</b> ต้องทำเป็นลายลักษณ์อักษร และ<b>กรรมการต้องเซ็นรับรองทุกคน</b></li></ol><p class="note">ข้อยุติที่ทำให้ราคาหรือเวลาเปลี่ยน ต้องแก้สัญญาตาม ม.97 และข้อ 165 โดยหัวหน้าหน่วยงานอนุมัติ ข้อตกลงด้วยวาจาใช้เป็นหลักฐานไม่ได้ (เทียบกรณีย้ายเสาใน Case Study)</p>'],
 stop:['การหยุดงานบางส่วน / ทั้งหมด','<ul><li><b>หยุดเฉพาะส่วน:</b> ผู้ควบคุมงานสั่งหยุดได้เลย เช่น งานที่ไม่ตรงแบบ แบบขัดกัน หรือไม่ปลอดภัย</li><li><b>หยุดเฉพาะส่วนแต่กระทบงานในภาพรวม:</b> คณะกรรมการตรวจรับต้องเป็นผู้อนุมัติ</li><li><b>หยุดทั้งหมด:</b> คณะกรรมการตรวจรับเป็นผู้อนุมัติ</li></ul><p class="note">ผู้รับจ้าง: ขอคำสั่งหยุดงานเป็นหนังสือหรือบันทึกในรายงานประจำวัน ระบุวัน เหตุ และขอบเขตงานที่หยุด ถ้าเหตุไม่ได้เกิดจากผู้รับจ้าง ใช้ประกอบการขอขยายเวลาตาม ม.102 (แจ้งภายใน 15 วัน) งานที่ทำผิดและต้องแก้ จะถูกบันทึกในแบบ คคง.1</p>'],
-delay:['เร่งรัดผู้รับจ้าง / แจ้งสิทธิการปรับ','<p>ประธานกรรมการเสนอบันทึกขอให้เร่งรัดผู้รับจ้าง (<b>แบบ คคง.11</b>) ผ่านแผนกพระธรรมนูญ ชย.ทร. เมื่อเข้าเกณฑ์ข้อใดข้อหนึ่ง</p>'+tbl(['เกณฑ์','ผลที่ตามมา'],[['ไม่เข้าดำเนินการภายใน 30 วันหลังลงนามสัญญา','หนังสือเร่งรัด · บอกเลิกสัญญาได้'],['เข้าทำงานแล้ว แต่หยุดงานต่อเนื่องเกิน 15 วัน','หนังสือเร่งรัด · บอกเลิกสัญญาได้'],['ครบ 1/2 ของเวลาตามสัญญา แต่ส่งมอบงานและเบิกเงินได้น้อยกว่า 1/4 ของค่าจ้าง','หนังสือเร่งรัด'],['ครบ 3/4 ของเวลาตามสัญญา แต่ส่งมอบงานและเบิกเงินได้น้อยกว่า 1/2 ของค่าจ้าง','หนังสือเร่งรัด'],['ใกล้สิ้นสุดสัญญา งานอาจไม่แล้วเสร็จ','หนังสือเร่งรัด'],['สิ้นสุดสัญญาแล้ว งานยังไม่แล้วเสร็จ','หนังสือแจ้งสิทธิการปรับ']])+'<p class="note">เกณฑ์ 1/2 และ 3/4 วัดจาก<b>งานที่ส่งมอบและเบิกเงินได้</b> ไม่ใช่เปอร์เซ็นต์งานที่ทำหน้างาน การส่งมอบงวดให้ทันจึงสำคัญ ถ้าความล่าช้าเกิดจากฝ่ายรัฐ ผู้รับจ้างต้องแจ้งเป็นหนังสือภายใน 15 วันนับแต่เหตุสิ้นสุด เพื่อขอขยายเวลาหรืองด/ลดค่าปรับตาม ม.102 และค่าปรับสะสมเกิน 10% หน่วยงานพิจารณาบอกเลิกสัญญาได้</p>'],
+delay:['เร่งรัดผู้รับจ้าง / แจ้งสิทธิการปรับ','<p>ประธานกรรมการเสนอบันทึกขอให้เร่งรัดผู้รับจ้าง (<b>แบบ คคง.11</b>) ผ่านแผนกพระธรรมนูญ เมื่อเข้าเกณฑ์ข้อใดข้อหนึ่ง</p>'+tbl(['เกณฑ์','ผลที่ตามมา'],[['ไม่เข้าดำเนินการภายใน 30 วันหลังลงนามสัญญา','หนังสือเร่งรัด · บอกเลิกสัญญาได้'],['เข้าทำงานแล้ว แต่หยุดงานต่อเนื่องเกิน 15 วัน','หนังสือเร่งรัด · บอกเลิกสัญญาได้'],['ครบ 1/2 ของเวลาตามสัญญา แต่ส่งมอบงานและเบิกเงินได้น้อยกว่า 1/4 ของค่าจ้าง','หนังสือเร่งรัด'],['ครบ 3/4 ของเวลาตามสัญญา แต่ส่งมอบงานและเบิกเงินได้น้อยกว่า 1/2 ของค่าจ้าง','หนังสือเร่งรัด'],['ใกล้สิ้นสุดสัญญา งานอาจไม่แล้วเสร็จ','หนังสือเร่งรัด'],['สิ้นสุดสัญญาแล้ว งานยังไม่แล้วเสร็จ','หนังสือแจ้งสิทธิการปรับ']])+'<p class="note">เกณฑ์ 1/2 และ 3/4 วัดจาก<b>งานที่ส่งมอบและเบิกเงินได้</b> ไม่ใช่เปอร์เซ็นต์งานที่ทำหน้างาน การส่งมอบงวดให้ทันจึงสำคัญ ถ้าความล่าช้าเกิดจากฝ่ายรัฐ ผู้รับจ้างต้องแจ้งเป็นหนังสือภายใน 15 วันนับแต่เหตุสิ้นสุด เพื่อขอขยายเวลาหรืองด/ลดค่าปรับตาม ม.102 และค่าปรับสะสมเกิน 10% หน่วยงานพิจารณาบอกเลิกสัญญาได้</p>'],
 submit:['ผู้รับจ้างทำหนังสือส่งมอบงาน','<ul><li>ทำหนังสือส่งมอบงาน<b>เสนอประธาน ผ่านผู้ควบคุมงานและธุรการหน่วย</b></li><li>ให้ได้เลขรับและวันที่จากธุรการ วันที่ลงรับคือวันส่งมอบ</li><li>ก่อนส่ง ตรวจตัวเองตามรายการงานของงวดใน TOR ทีละบรรทัด และให้ผู้คุมงานเดินตรวจด้วย</li><li>แนบสรุปงานตามงวด รูปถ่าย ผลทดสอบ และหนังสืออนุมัติวัสดุที่เกี่ยวข้อง</li></ul>'],
 srep:['ผู้ควบคุมงานพิจารณา','<p>ผู้ควบคุมงานพิจารณางานที่ส่งมอบ แล้วเสนอประธานและกรรมการ<b>ภายใน 3 วันทำการ</b> ด้วยแบบ <b>คคง.5</b> พร้อมรายงานผลการปฏิบัติงานของผู้รับจ้างและเหตุการณ์แวดล้อม (ข้อ 178)</p>'],
 insp:['ประธานพิจารณาและนัดตรวจรับ','<ul><li>ประธานพิจารณาและแจ้งกรรมการ นัดตรวจรับ<b>ภายใน 3 วันทำการ</b></li><li><b>งวดสุดท้าย: ภายใน 5 วันทำการ</b></li><li>ผู้รับจ้างควรร่วมเดินตรวจและจดข้อสังเกตทุกข้อ</li></ul>'],
@@ -595,7 +599,7 @@ const FM=[
 ['คคง.3','ขออนุมัติวัสดุ-อุปกรณ์','ผู้รับจ้าง → ประธาน (ผ่านผู้คุมงาน)','ก่อนสั่งของ','1 แบบต่อ 1 ประเภทงาน · กรณีที่ 1 ตรงแบบ: ประธานอนุมัติ · กรณีที่ 2 เลือกรุ่น/สี หรือพิจารณาผลิตภัณฑ์: ส่ง กสน.พร. · กรณีที่ 3 ขอเทียบเท่า: คณะกรรมการพิจารณาการใช้วัสดุ'],
 ['คคง.4','ขออนุมัติ Shop drawing','ผู้รับจ้าง → ประธาน (ผ่านผู้คุมงาน) → กอบ.ชย.ทร. ถ้าไม่ตรงแบบ','ตามเงื่อนไขสัญญา หรือเมื่อพบอุปสรรคในการทำงาน','กรณีที่ 1 ตรงแบบ ใช้ได้ · กรณีที่ 2 ไม่ตรงแบบ ส่ง กอบ. ตรวจ · ผู้พิจารณาลงนามและประทับตรา<b>ทุกแผ่น</b>'],
 ['คคง.9','รายการวัสดุควบคุม','ผู้รับจ้างขออนุมัติพร้อมคำนวณปริมาณ · ผู้คุมงานบันทึกปริมาณใช้','เมื่อนำวัสดุควบคุมเข้าพื้นที่','สี · วัสดุกันซึม · <b>อุปกรณ์ยึดวัสดุมุงหลังคา</b> · Floor hardener · ปูนซีเมนต์ (Soil cement / Jet mixer)'],
-['คคง.11','ขอให้เร่งรัดผู้รับจ้าง','ประธาน → แผนกพระธรรมนูญ ชย.ทร.','เมื่อเข้าเกณฑ์ล่าช้า','ผลคือหนังสือเร่งรัด หรือหนังสือแจ้งสิทธิการปรับ ดูเกณฑ์ที่กล่อง แจ้งล่าช้า ในภาพรวม']]],
+['คคง.11','ขอให้เร่งรัดผู้รับจ้าง','ประธาน → แผนกพระธรรมนูญ','เมื่อเข้าเกณฑ์ล่าช้า','ผลคือหนังสือเร่งรัด หรือหนังสือแจ้งสิทธิการปรับ ดูเกณฑ์ที่กล่อง แจ้งล่าช้า ในภาพรวม']]],
 ['ส่งมอบงาน',[
 ['คคง.5','รายงานการตรวจงานของผู้ควบคุมงาน','ผู้คุมงาน → ประธาน · สำเนา สตง.','เมื่อผู้รับจ้างขอส่งงาน','บันทึกวันเวลาที่ผู้คุมงานรับหนังสือ วันที่ตรวจ ผลตรวจ (ครบ / ไม่ครบ) แล้วประธานลงวันที่รับเอกสารและวันนัดตรวจ'],
 ['คคง.10','ตรวจเลขกำกับภาษีสรรพสามิตเครื่องปรับอากาศ','ผู้รับจ้าง → ประธาน → ชย.ทร. มีหนังสือถึงสรรพสามิตพื้นที่','ติดตั้งเครื่องปรับอากาศเสร็จ ก่อนตรวจรับ','ระบุผลิตภัณฑ์ ขนาด BTU และหมายเลขกำกับภาษีของแต่ละเครื่อง'],
@@ -781,7 +785,9 @@ const PV_SC=[
 [[],4,'']];
 const PV_PH={1:['ระยะที่ 1','ก่อนเริ่มงาน','#4ea3ff'],2:['ระยะที่ 2','ระหว่างก่อสร้าง','#5fc792'],3:['ระยะที่ 3','ส่งมอบและตรวจรับรายงวด','#d9b24c'],4:['ระยะที่ 4','งวดสุดท้ายและหลังส่งมอบ','#e0a066']};
 const PV_BAN={1:1,6:2,12:3,19:4};
-function pvEcFit(){const st=$('pvst');if(st)st.querySelectorAll('.ec').forEach(e=>e.style.transform=`scale(${st.clientWidth/1920})`)}
+const EC_ZOOM='zoom' in document.documentElement.style;
+function pvEcFit(){const st=$('pvst');if(!st)return;const z=st.clientWidth/1920;st.querySelectorAll('.ec').forEach(e=>{if(EC_ZOOM){e.style.zoom=z;e.style.transform='none'}else e.style.transform=`scale(${z})`})}
+function ecShow(el,on){clearTimeout(el._t);if(on){if(el.hidden){el.hidden=false;void el.offsetWidth}el.classList.add('show')}else{el.classList.remove('show');el._t=setTimeout(()=>{if(!el.classList.contains('show'))el.hidden=true},1300)}}
 addEventListener('resize',()=>{if(PS.on)pvEcFit()});
 const PV_CUE={0:[[8.15,'phases'],[13.55,'sub']]};
 const PV_FX={10:'alert',11:'alert',15:'ok',16:'alert',23:'ok'};
@@ -789,7 +795,7 @@ const PV_VO=['01','02','03','04','05','06','07','08','09','10','11','12','13','1
 const PVO={speed:1.1,bgm:true,sfx:true,cc:true};
 try{const o=JSON.parse(localStorage.getItem('cm-play')||'null');if(o&&typeof o==='object')Object.assign(PVO,o)}catch(e){}
 const pvSave=()=>{try{localStorage.setItem('cm-play',JSON.stringify(PVO))}catch(e){}};
-const PS={on:false,i:0,playing:false,ended:false,loaded:false,loading:false,ctx:null,bus:null,fx:null,bgb:{},bg:null,bgPh:0,urls:[],vo:null,vStarted:false,speaking:false,timers:[],vb:null,anim:0,svg:null,t0:0,qr:false};
+const PS={bgr:{},on:false,i:0,playing:false,ended:false,loaded:false,loading:false,ctx:null,bus:null,fx:null,bgb:{},bg:null,bgPh:0,urls:[],vo:null,vStarted:false,speaking:false,timers:[],vb:null,anim:0,svg:null,t0:0,qr:false};
 const ICO_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',ICO_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>',ICO_RE='<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>';
 const pvPre=i=>i===0?1.2:PV_BAN[i]?1.9:0.9;
 const pvLen=i=>pvPre(i)+PV_DUR[i]/PVO.speed+0.35;
@@ -817,17 +823,17 @@ async function pvLoad(){
  await Promise.all(files.map(async(f,k)=>{
   try{const tf=u=>Promise.race([fetch(u+(AV[u.split('/').pop()]?'?v='+AV[u.split('/').pop()]:'')),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout '+u)),20000))]);let r=await tf(f);if(!r.ok)r=await tf(f.replace('audio/',''));if(!r.ok)throw 0;const ab=await r.arrayBuffer();
    if(k<PV_VO.length)PS.urls[k]=URL.createObjectURL(new Blob([ab],{type:'audio/mpeg'}));
-   else if(PS.ctx)PS.bgb[k-PV_VO.length+1]=await Promise.race([new Promise((res,rej)=>PS.ctx.decodeAudioData(ab,res,rej)),new Promise((_,rj)=>setTimeout(()=>rj(new Error('decode timeout')),15000))]);
+   else PS.bgr[k-PV_VO.length+1]=ab;
   }catch(e){if(k<PV_VO.length)PS.urls[k]=f}
   tick()}));
  PS.loaded=true;PS.loading=false;if(!L.querySelector('.err'))L.hidden=true;
 }
 function pvDuck(){if(!PS.bus)return;const v=PVO.bgm?(PS.speaking?0.11:0.30):0;PS.bus.gain.setTargetAtTime(v,PS.ctx.currentTime,0.18)}
-function pvBgm(ph){
- if(!PS.ctx||!PS.bgb[ph]||PS.bgPh===ph)return;const c=PS.ctx,t=c.currentTime;
+async function pvBgmBuf(ph){if(PS.bgb[ph])return PS.bgb[ph];const raw=PS.bgr[ph];if(!raw||!PS.ctx)return null;try{const b=await Promise.race([new Promise((res,rej)=>PS.ctx.decodeAudioData(raw.slice(0),res,rej)),new Promise((_,rj)=>setTimeout(()=>rj(new Error('decode timeout')),15000))]);for(const k in PS.bgb)if(+k!==PS.bgPh&&+k!==ph)delete PS.bgb[k];PS.bgb[ph]=b;return b}catch(e){return null}}
+function pvBgm(ph){if(!PS.ctx||PS.bgPh===ph)return;PS.bgWant=ph;pvBgmBuf(ph).then(buf=>{if(!buf||!PS.on||PS.bgWant!==ph||PS.bgPh===ph)return;const c=PS.ctx,t=c.currentTime;
  if(PS.bg){const o=PS.bg;o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+1.4);try{o.s.stop(t+1.5)}catch(e){}}
- const s=c.createBufferSource(),g=c.createGain();s.buffer=PS.bgb[ph];s.loop=true;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+1.2);s.connect(g).connect(PS.bus);s.start(t);PS.bg={s,g};PS.bgPh=ph;pvDuck()}
-function pvBgmStop(){if(PS.bg){try{PS.bg.s.stop()}catch(e){}PS.bg=null}PS.bgPh=0}
+ const s=c.createBufferSource(),g=c.createGain();s.buffer=buf;s.loop=true;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+1.2);s.connect(g).connect(PS.bus);s.start(t);PS.bg={s,g};PS.bgPh=ph;pvDuck()})}
+function pvBgmStop(){PS.bgWant=0;if(PS.bg){try{PS.bg.s.stop()}catch(e){}PS.bg=null}PS.bgPh=0}
 /* sfx: synthesized */
 function fxNoise(){if(PS.nb)return PS.nb;const c=PS.ctx,b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return PS.nb=b}
 function fxOsc(type,f,t,dur,peak,f2){const c=PS.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(PS.fx);o.start(t);o.stop(t+dur+0.05)}
@@ -862,9 +868,9 @@ function pvGo(i){
  const tag=$('pvtag');tag.textContent=`${PV_PH[ph][0]} · ${PV_PH[ph][1]}`;tag.style.color=pc;
  $('pvst').style.setProperty('--pc',pc);
  $('pvsub').classList.remove('show');const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');PS.subHtml=!sub?'':sub.split(/( · | หรือ )/).map((x,j)=>j%2?esc(x):x.length>34?esc(x):`<span class="nw">${esc(x)}</span>`).join('');PS.subOn=false;PS.cues=(PV_CUE[i]||[]).map(c=>({t:c[0],k:c[1],done:false}));
- const last=i===PV_SC.length-1;$('pvtag').style.visibility=(i===0||last)?'hidden':'visible';$('pvend').classList.toggle('show',last);$('pvst').classList.toggle('endon',last||i===0);if(last){pvEcFit();sfx('ok',1.4)}
+ const last=i===PV_SC.length-1;$('pvtag').style.visibility=(i===0||last)?'hidden':'visible';ecShow($('pvend'),last);$('pvst').classList.toggle('endon',last||i===0);if(last){pvEcFit();sfx('ok',1.4)}
  pvMark(ids);pvCam(ids,i===0?0:1100);
- $('pvintro').classList.toggle('show',i===0);
+ ecShow($('pvintro'),i===0);
  const bn=$('pvban');bn.classList.remove('show');
  if(PV_BAN[i]){bn.querySelector('b').textContent=PV_PH[ph][0];bn.querySelector('span').textContent=PV_PH[ph][1];pvT(()=>bn.classList.add('show'),60);pvT(()=>bn.classList.remove('show'),2300)}
  pvBgm(ph);
@@ -872,7 +878,7 @@ function pvGo(i){
  if(PV_FX[i])sfx(PV_FX[i],pvPre(i)-0.05);
  PS.t0=performance.now();pvT(pvVoice,pvPre(i)*1000);pvBtn();pvTicks()}
 function pvSub(){const sb=$('pvsub');if(!PS.subHtml)return;PS.subOn=true;if(sb.innerHTML!==PS.subHtml){sb.classList.remove('show');sb.innerHTML=PS.subHtml;void sb.offsetWidth}if(PVO.cc)sb.classList.add('show')}
-function pvCue(k){if(k==='sub')pvSub();else if(k==='phases'){$('pvintro').classList.remove('show');$('pvst').classList.remove('endon');pvPhases();[0,1,2,3].forEach(j=>sfx('lock',0.15+j*0.28/PVO.speed))}}
+function pvCue(k){if(k==='sub')pvSub();else if(k==='phases'){ecShow($('pvintro'),false);$('pvst').classList.remove('endon');pvPhases();[0,1,2,3].forEach(j=>sfx('lock',0.15+j*0.28/PVO.speed))}}
 function pvPhases(){PS.svg.classList.add('phs');PS.svg.querySelectorAll('.cont').forEach((e,j)=>{e.style.transitionDelay=(j*0.28/PVO.speed)+'s';e.classList.add('hl')});PS.svg.querySelectorAll('.cl').forEach((e,j)=>{e.style.transitionDelay=(j*0.28/PVO.speed)+'s';e.classList.add('hl')})}
 function pvVoice(){PS.vStarted=true;if(!PS.cues.some(c=>c.k==='sub'))pvSub();
  PS.vo.playbackRate=PVO.speed;const p=PS.vo.play();if(p&&p.catch)p.catch(e=>{PS.playing=false;PS.vStarted=false;pvBtn();$('pvtap').hidden=false});}
@@ -900,7 +906,7 @@ async function pvOpen(){
  PS.svg.querySelectorAll('.hit').forEach(g=>{g.removeAttribute('tabindex')});
  $('pvbar').innerHTML=PV_SC.map((s,k)=>`<button type="button" class="pvtk${PV_BAN[k]&&k>1?' ph':''}" data-pvj="${k}" aria-label="ไปฉาก ${k+1}"><i></i></button>`).join('');
  $('pvfs').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
- pvOpts();pvMark([]);pvCam([],0);pvEcFit();$('pvintro').classList.add('show');$('pvsub').classList.remove('show');$('pvend').classList.remove('show');$('pvst').classList.add('endon');$('pvtag').style.visibility='hidden';
+ pvOpts();pvMark([]);pvCam([],0);pvEcFit();ecShow($('pvintro'),true);$('pvsub').classList.remove('show');ecShow($('pvend'),false);$('pvst').classList.add('endon');$('pvtag').style.visibility='hidden';
  pvAudioInit();PS.playing=false;PS.ended=false;pvBtn();requestAnimationFrame(pvLoop);
  $('pvplay').focus();
  await pvLoad();if(PS.on){pvDuck();pvGo(0)}}
@@ -922,7 +928,8 @@ function pvAct(t){
 function pvKey(e){if(e.key===' '||e.key==='k'){e.preventDefault();pvToggle()}else if(e.key==='ArrowRight'){pvDuck();pvGo(PS.i+1)}else if(e.key==='ArrowLeft'){pvDuck();pvGo(PS.i-1)}else if(e.key==='Escape')pvClose()}
 self.__PS=PS;
 const pvBtnHtml=()=>`<button type="button" class="pvbtn" data-pv="1">${ICO_PLAY}เล่นคลิปอธิบาย <small>${pvFmt(pvTotal())} นาที</small></button>`;
-const ORDER=['flow','route','committee','supervisor','forms','contractor','time','cas','terms'];
+delete V.cas;
+const ORDER=['flow','route','committee','supervisor','forms','contractor','time','terms'];
 const $=id=>document.getElementById(id);
 const nav=$('nav'),dia=$('dia'),panel=$('panel'),tabs=$('tabs'),legend=$('legend');
 nav.innerHTML=ORDER.map(k=>`<button data-go="${k}">${V[k].name}</button>`+(k==='flow'?`<button type="button" class="pvnav" data-pv="1" aria-label="เล่นคลิปอธิบาย ${pvFmt(pvTotal())} นาที" title="เล่นคลิปอธิบาย (${pvFmt(pvTotal())} นาที)">${ICO_PLAY}</button>`:'')).join('');
